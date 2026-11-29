@@ -1,0 +1,13 @@
+from,to,distance
+Depot,A,4
+Depot,B,7
+A,B,2
+A,C,5
+B,D,3
+C,D,4
+C,E,6
+D,F,5
+E,F,2
+E,G,3
+F,H,4
+G,H,6
