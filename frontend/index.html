@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-Courier Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Mini-Courier Planner</h1>
+<p class="sub">DAA Capstone (ETCCDA302) | Dhiren Yadav, 2501730271</p>
+
+<section>
+  <h2>1. Input</h2>
+  <div class="two">
+    <div><label>Parcels (id, weight, priority, deadline, destination)</label>
+      <textarea id="parcels" rows="10"></textarea>
+      <input type="file" accept=".csv" data-target="parcels"></div>
+    <div><label>Roads (from, to, distance)</label>
+      <textarea id="roads" rows="10"></textarea>
+      <input type="file" accept=".csv" data-target="roads"></div>
+  </div>
+  <div class="row">
+    <label>Capacity (kg) <input id="capacity" type="number" value="15" min="0"></label>
+    <label>Depot <input id="depot" value="Depot"></label>
+    <button id="planBtn">Plan Trip</button>
+  </div>
+  <p id="error" class="error"></p>
+</section>
+
+<section id="result" hidden>
+  <h2>2. Sorted parcels (green = loaded)</h2>
+  <div id="sorted"></div>
+  <h2>3. Packing plan and route</h2>
+  <div id="summary" class="box"></div>
+  <details><summary>Show knapsack DP table</summary><div id="dp"></div></details>
+</section>
+
+<section>
+  <h2>4. Performance test</h2>
+  <button id="perfBtn">Run Performance Test</button>
+  <div id="perf"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
