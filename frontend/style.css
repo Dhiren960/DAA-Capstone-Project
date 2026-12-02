@@ -18,3 +18,15 @@ tr.loaded td { background: #c8e6c9; }
 .error { color: #c00; font-weight: bold; }
 #dp { overflow-x: auto; }
 @media (max-width: 650px) { .two { grid-template-columns: 1fr; } }
+
+.graph { width: 100%; max-width: 560px; display: block; margin: 8px auto; border: 1px solid #ccc; background: #fafbfc; }
+.road { stroke: #9aa5b1; stroke-width: 1.5; }
+.road.on { stroke: #e67e22; stroke-width: 4; }
+.dist { font-size: 11px; text-anchor: middle; fill: #333; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+circle { stroke: #1f3864; stroke-width: 2; }
+circle.depot { fill: #1f3864; }
+circle.stop { fill: #e67e22; }
+circle.node { fill: #fff; }
+.name { font-size: 11px; font-weight: bold; text-anchor: middle; fill: #1f3864; }
+.name.depot, .name.stop { fill: #fff; }
+.legend { font-size: 13px; color: #555; text-align: center; }

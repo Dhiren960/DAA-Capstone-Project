@@ -164,12 +164,13 @@ function planTrip() {
     $("dp").innerHTML = table(["Parcel", ...Array.from({ length: cols }, (_, i) => i)],
       dp.map((row, i) => [i === 0 ? "none" : sorted[i - 1].id, ...row.slice(0, cols)]));
 
-    if (!chosen.length) { $("summary").textContent = "No parcel fits in this vehicle, so there is no trip to plan."; return; }
+    if (!chosen.length) { $("summary").textContent = "No parcel fits in this vehicle, so there is no trip to plan."; $("graph").innerHTML = ""; return; }
 
     const stops = [...new Set(chosen.map(p => p.destination))].sort();
     const { dist, prev } = dijkstra(adj, depot);
     stops.forEach(s => { if (dist[s] === Infinity) throw new Error(`Stop '${s}' cannot be reached from the depot`); });
     const { order, total } = nearestNeighbour(adj, depot, stops);
+    drawGraph(adj, depot, stops, order);
     $("summary").innerHTML =
       `<b>Parcels loaded:</b> ${chosen.map(p => p.id).join(", ")}<br>` +
       `<b>Total weight:</b> ${chosen.reduce((s, p) => s + p.weight, 0)} / ${cap} kg<br>` +
@@ -179,6 +180,36 @@ function planTrip() {
   } catch (e) {
     $("error").textContent = e.message;
   }
+}
+
+// ---------- route graph (SVG) ----------
+function drawGraph(adj, depot, stops, order) {
+  const used = new Set();                         // roads used by the route
+  for (let i = 0; i < order.length - 1; i++) {
+    const p = buildPath(dijkstra(adj, order[i]).prev, order[i + 1]);
+    for (let j = 0; j < p.length - 1; j++) used.add([p[j], p[j + 1]].sort().join("|"));
+  }
+  const names = Object.keys(adj), pos = {};
+  names.forEach((n, i) => {                       // place the locations on a circle
+    const a = 2 * Math.PI * i / names.length - Math.PI / 2;
+    pos[n] = [250 + 160 * Math.cos(a), 200 + 150 * Math.sin(a)];
+  });
+  let edges = "", labels = "", nodes = "";
+  const done = new Set();
+  for (const u in adj) for (const v in adj[u]) {
+    const k = [u, v].sort().join("|");
+    if (done.has(k)) continue;
+    done.add(k);
+    const [x1, y1] = pos[u], [x2, y2] = pos[v];
+    edges += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="road${used.has(k) ? " on" : ""}"/>`;
+    labels += `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2}" class="dist">${adj[u][v]}</text>`;
+  }
+  for (const n of names) {
+    const cls = n === depot ? "depot" : stops.includes(n) ? "stop" : "node";
+    nodes += `<circle cx="${pos[n][0]}" cy="${pos[n][1]}" r="17" class="${cls}"/>` +
+             `<text x="${pos[n][0]}" y="${pos[n][1] + 4}" class="name ${cls}">${n}</text>`;
+  }
+  $("graph").innerHTML = `<svg viewBox="0 0 500 400" class="graph">${edges}${labels}${nodes}</svg>`;
 }
 
 // ---------- performance test ----------
